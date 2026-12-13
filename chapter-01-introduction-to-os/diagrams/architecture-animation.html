@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OS architecture: animated request path</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui;background:#10131b;color:#eef2ff}
+body{max-width:900px;margin:2rem auto;padding:0 1rem}h1{font-size:1.5rem}
+.track{display:grid;grid-template-columns:repeat(5,minmax(110px,1fr));gap:.6rem;align-items:center;margin:2rem 0}
+.node{border:1px solid #58627a;border-radius:12px;padding:1rem .5rem;text-align:center;background:#20283a;min-height:76px;display:grid;place-items:center}
+.node.active{outline:3px solid #a78bfa;background:#35265a;box-shadow:0 0 24px #8b5cf688}
+.arrow{text-align:center;color:#a5b4fc}
+button{background:#4f46e5;color:white;border:0;border-radius:8px;padding:.65rem 1rem;margin:.2rem;cursor:pointer}
+button:focus-visible{outline:3px solid #fff}
+#status{min-height:3rem;color:#cbd5e1}
+@media(max-width:650px){.track{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}}
+</style>
+</head>
+<body>
+<h1>Animated OS request path</h1>
+<p>Step through a typical user-space request crossing into the kernel. This is a conceptual model; not every library call issues a syscall.</p>
+<div class="track" id="track" aria-live="polite">
+<div class="node">Application</div><div class="node">Runtime / libc</div><div class="node">CPU syscall entry</div><div class="node">Kernel handler</div><div class="node">Device / subsystem</div>
+</div>
+<div><button id="prev">Previous</button><button id="next">Next</button><button id="play">Play</button><button id="reset">Reset</button></div>
+<p id="status" role="status">Step 1: the application requests an operation using a library API.</p>
+<script>
+(() => {
+ const nodes=[...document.querySelectorAll('.node')], status=document.getElementById('status');
+ const messages=[
+ 'Step 1: the application requests an operation using a library API.',
+ 'Step 2: the runtime may prepare arguments and invoke a system-call instruction.',
+ 'Step 3: the CPU enters a privileged handler and saves the required execution state.',
+ 'Step 4: the kernel validates arguments and credentials, then dispatches the operation.',
+ 'Step 5: a kernel subsystem or device path performs work and returns a result or error.'
+ ];
+ let step=0,timer=null;
+ function render(){nodes.forEach((n,i)=>n.classList.toggle('active',i===step));status.textContent=messages[step];}
+ function stop(){if(timer!==null){clearInterval(timer);timer=null;}document.getElementById('play').textContent='Play';}
+ document.getElementById('next').addEventListener('click',()=>{stop();step=(step+1)%nodes.length;render();});
+ document.getElementById('prev').addEventListener('click',()=>{stop();step=(step+nodes.length-1)%nodes.length;render();});
+ document.getElementById('reset').addEventListener('click',()=>{stop();step=0;render();});
+ document.getElementById('play').addEventListener('click',()=>{if(timer!==null){stop();return;}document.getElementById('play').textContent='Pause';timer=setInterval(()=>{step=(step+1)%nodes.length;render();},1400);});
+ render();
+})();
+</script>
+</body></html>
