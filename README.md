@@ -1,13 +1,11 @@
-# Operating Systems: Zero to Expert
+# Operating Systems: From Zero to Expert
 
-A project-driven Operating Systems curriculum for engineers preparing for backend, systems, platform, infrastructure and SDE interviews.
+A rigorous, project-based 18-chapter OS course for engineers targeting SDE2/SDE3, backend, platform and systems roles.
 
-## Learning method
+## Canonical chapter structure
+Every chapter must follow [CHAPTER-STANDARD.md](CHAPTER-STANDARD.md) and use the exact `chapter-NN-topic/` directory layout specified by the learner. The newer canonical chapter layout is authoritative; older numbered folders are legacy material during migration.
 
-Understand the concept → inspect how Linux implements it → run experiments → implement models in C, Java or Python → solve exercises → explain trade-offs in interviews.
-
-## 18-chapter curriculum
-
+## Complete syllabus
 ### Beginner
 1. Introduction to Operating Systems
 2. OS Architecture, Kernel and System Calls
@@ -32,42 +30,13 @@ Understand the concept → inspect how Linux implements it → run experiments �
 17. Kernel Architecture and xv6 Development
 18. OS Performance Engineering and Debugging
 
-## Required package in every chapter
+## Learning sequence
+Theory → internal working → architecture → diagrams/animations → C/Java/Python/Linux examples → 3 guided labs → progressive exercises with complete solutions → interview banks → assessments → chapter project.
 
-Every chapter is designed to be self-contained and include:
-- Detailed theory: fundamentals, internal mechanisms, diagrams, trade-offs and real-world applications.
-- Practical examples in C, Java, Python and Linux/Bash where appropriate.
-- At least 3 hands-on labs with tasks, expected observations and worked solutions.
-- At least 10 progressive exercises with complete solutions.
-- 50 interview questions: 15 beginner, 15 intermediate, 10 expert, 5 output-based and 5 scenario-based, with explanations.
-- A substantial chapter-specific project with requirements, architecture, implementation, tests and benchmarks where meaningful.
-- Knowledge and practical assessments with answer keys and mastery checklist.
+## Tooling
+Linux-first (Ubuntu or WSL2), GCC/Clang, JDK 21+, Python 3.11+, Bash, Git and Docker where applicable.
 
-A chapter is not complete merely because folders exist. Content, examples, labs, solutions, project and assessments must be substantive and verified.
-
-## Technology
-
-C for POSIX/system programming; Java 21+ for concurrency; Python 3 for simulators and analysis; Linux/Bash for experiments; Docker for reproducible environments; xv6 for educational kernel work. Linux is the primary hands-on environment. A Linux VM or WSL2 is recommended.
-
-## Repository map
-
-- `01-beginner/` — Chapters 01–06
-- `02-intermediate/` — Chapters 07–13
-- `03-expert/` — Chapters 14–18
-- `04-labs/` — shared lab guidance
-- `05-projects/` — integrated projects
-- `06-interview-preparation/` — cross-topic practice
-- `07-assessments/` — cumulative assessments
-- `resources/` — authoritative references
-
-## Recommended references
-
-- Operating Systems: Three Easy Pieces (OSTEP): https://pages.cs.wisc.edu/~remzi/OSTEP/
-- Linux man-pages: https://man7.org/linux/man-pages/
-- Linux kernel documentation: https://docs.kernel.org/
-- MIT xv6 / 6.S081: https://pdos.csail.mit.edu/6.1810/
-- The Linux Programming Interface, Michael Kerrisk.
-
-Start with the chapter 01 learning package. Follow the roadmap and complete labs before reading their solutions.
-
-**Release note:** repository foundation and the first chapter package are being published progressively; no chapter is marked complete until it meets the standards above.
+## Progress
+- Chapter 01: canonical package migration and content expansion in progress.
+- Chapters 02–18: syllabus defined; canonical packages pending.
+- A chapter is not complete until it passes every gate in [CHAPTER-STANDARD.md](CHAPTER-STANDARD.md).
