@@ -1,25 +1,35 @@
 # Theory — Processes and Process Management
 
-## Mental model
-Process abstraction, PCB, lifecycle, fork, exec, wait, parent-child relationships, zombies, orphans, signals and exit status are connected mechanisms, not isolated definitions. Start by asking: what resource is being virtualized, who owns it, what state is recorded, and what invariant protects correctness?
+## Staff-level framing
+At SDE3/staff level, do not stop at definitions. Explain the resource, ownership model, state transitions, invariants, failure behavior, cost model, observability and operational trade-offs. Your answer should lead to a safe design decision or a falsifiable debugging hypothesis.
 
-## Core mechanisms
-1. **Process abstraction.** Define its contract, identify the state the OS maintains, and name the transition that changes that state.
-2. **PCB.** Define its contract, identify the state the OS maintains, and name the transition that changes that state.
-3. **Lifecycle.** Define its contract, identify the state the OS maintains, and name the transition that changes that state.
-4. **Fork.** Define its contract, identify the state the OS maintains, and name the transition that changes that state.
-5. **Exec.** Define its contract, identify the state the OS maintains, and name the transition that changes that state.
-6. **Wait.** Define its contract, identify the state the OS maintains, and name the transition that changes that state.
-7. **Parent-child relationships.** Define its contract, identify the state the OS maintains, and name the transition that changes that state.
-8. **Zombies.** Define its contract, identify the state the OS maintains, and name the transition that changes that state.
-9. **Orphans.** Define its contract, identify the state the OS maintains, and name the transition that changes that state.
-10. **Signals and exit status.** Define its contract, identify the state the OS maintains, and name the transition that changes that state.
+## Mechanism: the model behind the API
+A process is an isolation and accounting domain: address space, credentials, file-descriptor table, signal disposition, namespaces and resource limits. fork duplicates logical process state; modern kernels rely on copy-on-write rather than eagerly copying pages. exec then replaces the address-space image while selected descriptors survive according to close-on-exec.
 
-## Internal working
-A user request crosses an abstraction boundary, is validated against process identity and permissions, updates kernel-managed state, and either completes immediately or waits for an event. Correctness comes from explicit ownership, atomic state transitions where needed, and cleanup on every failure path.
+A rigorous explanation names the linearization or visibility point where one exists, separates policy from mechanism, and identifies which state is local, shared, durable, cached or merely observed. Draw the state machine before optimizing it.
 
-## Trade-offs and failure modes
-Optimize neither latency nor throughput in isolation. A faster policy can hurt fairness; stronger isolation can add transition overhead; retaining state aids recovery but consumes memory. Typical bugs are invalid state transitions, unchecked error returns, resource leaks, priority inversion, and measurements distorted by caching or warm-up.
+## Cost model and scaling behavior
+Process lifecycle bugs are often ownership bugs: a parent that does not wait leaks zombies; a supervisor that restarts blindly amplifies failure; inherited descriptors keep pipes alive and prevent EOF. Exit status is an API contract, while signals represent asynchronous control with deliberately constrained handler rules.
 
-## Worked reasoning
-For a workload, write down inputs, hidden state, transition rule, observable outputs, and a metric. Then change one variable at a time. This makes explanations testable and prepares you for design questions rather than memorized definitions.
+Capacity problems become queueing problems: once arrival rate approaches service capacity, tail latency rises nonlinearly. Measure distributions and queue depth, not only averages. Consider CPU topology, cache/TLB behavior, copying, wakeups, I/O, contention, reclaim and cross-boundary calls.
+
+## Correctness, reliability and security
+State resource ownership and cleanup rules for normal completion, cancellation, timeout, process death and partial failure. Make retries safe with idempotency or deduplication. Validate inputs at trust boundaries, set limits before accepting work, and use least privilege. Avoid assuming that an implementation detail is a portable OS guarantee.
+
+## Production debugging playbook
+Production debugging starts with topology: process tree, command line, credentials, cgroups, open descriptors, memory, state and recent exits. A blocked process is not necessarily hung; distinguish runnable, interruptible sleep, uninterruptible I/O wait and stopped states before remediation.
+
+Use evidence in increasing-cost order: workload/context, coarse counters and limits, structured logs/metrics, profiles, then targeted tracing. Compare against a known-good baseline. A trace proves what it recorded; it does not automatically prove causality.
+
+## System-design discussion
+Design question: build a supervisor for a worker fleet. Define readiness, restart budget, exponential backoff, signal forwarding, graceful drain, reaping, log/descriptor ownership and behavior when the supervisor itself is restarted.
+
+A strong staff-level answer includes alternatives rejected, overload behavior, SLOs, operational ownership, rollout/rollback, and the test/metric that would catch the next regression.
+
+## Interview checklist
+- What is the abstraction and its invariant?
+- Where is ownership transferred and released?
+- What blocks, queues, retries or fails?
+- Which metric diagnoses the user-visible symptom?
+- What changes under contention, memory pressure, failure or hostile input?
+- Which claim is Linux-specific, and which is a general OS principle?
