@@ -48,3 +48,25 @@ An API's p99 latency spikes while average CPU is moderate. Possible causes inclu
 
 ## Review prompts
 Explain why abstractions matter, why protection needs hardware support, why throughput can conflict with latency, and why a microkernel is not automatically faster or safer.
+
+## SDE3 and Staff Engineering Lens
+
+### Model an OS as a control plane for constrained resources
+An operating system offers abstractions—processes, address spaces, files, sockets, threads—not because the hardware disappears, but because ownership, isolation and sharing become manageable. For every abstraction, identify the physical resource, the kernel state that represents it, the permission check, the queueing point, and the cleanup rule. This turns “the OS manages resources” into a design model.
+
+### Cross-boundary cost and ownership
+A kernel crossing is part of a larger cost path: validation, copying, cache/TLB effects, scheduler handoff, locks, device work and possible sleep. Do not optimize away a system call before measuring its real contribution. In design reviews, ask whether the interface causes needless crossings or copies, whether user-memory lifetime is clear, and who releases each descriptor, mapping, buffer and child process on success, timeout and cancellation.
+
+### Isolation is a spectrum
+Process isolation reduces accidental memory corruption but does not automatically provide tenant security; containers share a kernel; VMs add a stronger hardware boundary but also operational overhead. Select a boundary based on threat model, blast radius, latency, deployability and observability. State what an isolation mechanism does not protect.
+
+### Production incident method
+Start from a user-visible symptom and establish a baseline. Determine whether the limiting resource is CPU, runnable queueing, memory pressure, I/O, network, a lock, or an external service. Collect evidence with the least invasive tool first; then form competing hypotheses and change one controllable factor. A profiler or trace is evidence of where time was observed, not proof of why it was spent.
+
+### Staff-level interview checklist
+- Which resource is virtualized, and what invariant protects it?
+- Where is ownership transferred, and how is it released on every path?
+- What can block, queue, retry, leak or become a denial-of-service vector?
+- Which metric reflects the user’s SLO rather than an implementation convenience?
+- How does behavior change under contention, crash, overload or hostile input?
+- Which part of the explanation is a Linux implementation detail rather than a portable OS principle?
