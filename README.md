@@ -32,3 +32,6 @@ Each chapter contains detailed theory, three guided practical labs with worked a
 
 ## Completion standard
 Study material follows [CHAPTER-STANDARD.md](CHAPTER-STANDARD.md). Keep notes, source, commands and results alongside your project work; measurements should include environment, warm-up and repeated trials.
+
+## SDE3 / Staff-level preparation
+After completing each chapter, use its chapter-specific [SDE3 / Staff Preparation module](STAFF-PREPARATION.md) to build implementation, measurement, debugging and design-review evidence.
