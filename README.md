@@ -1,42 +1,34 @@
 # Operating Systems: From Zero to Expert
 
-A rigorous, project-based 18-chapter OS course for engineers targeting SDE2/SDE3, backend, platform and systems roles.
+A project-based, 18-chapter operating-systems curriculum for learners progressing from foundations to Linux and kernel-level engineering.
 
-## Canonical chapter structure
-Every chapter must follow [CHAPTER-STANDARD.md](CHAPTER-STANDARD.md) and use the exact `chapter-NN-topic/` directory layout specified by the learner. The newer canonical chapter layout is authoritative; older numbered folders are legacy material during migration.
+## How each chapter works
+Each chapter contains detailed theory, three guided practical labs with worked answers, ten progressive problems with solution guidance, interview practice, and a hands-on project. Start with the chapter README; use Ubuntu 22.04+/WSL2 or an isolated VM. Linux commands illustrate implementation choices; core OS concepts are portable.
 
-## Complete syllabus
+## Curriculum
 ### Beginner
-1. Introduction to Operating Systems
-2. OS Architecture, Kernel and System Calls
-3. Processes and Process Management
-4. Threads and Multithreading
-5. CPU Scheduling Algorithms
-6. Memory Management Fundamentals
+1. [Introduction to Operating Systems](chapter-01-introduction-to-os/)
+2. [OS Architecture, Kernel and System Calls](chapter-02-os-architecture-kernel-and-system-calls/)
+3. [Processes and Process Management](chapter-03-processes-and-process-management/)
+4. [Threads and Multithreading](chapter-04-threads-and-multithreading/)
+5. [CPU Scheduling Algorithms](chapter-05-cpu-scheduling-algorithms/)
+6. [Memory Management Fundamentals](chapter-06-memory-management-fundamentals/)
 
 ### Intermediate
-7. Process Synchronization and Concurrency
-8. Deadlocks and Resource Management
-9. Virtual Memory and Paging
-10. Page Replacement Algorithms
-11. Inter-Process Communication
-12. File Systems and Disk Management
-13. I/O Systems and Device Management
+7. [Process Synchronization and Concurrency](chapter-07-process-synchronization-and-concurrency/)
+8. [Deadlocks and Resource Management](chapter-08-deadlocks-and-resource-management/)
+9. [Virtual Memory and Paging](chapter-09-virtual-memory-and-paging/)
+10. [Page Replacement Algorithms](chapter-10-page-replacement-algorithms/)
+11. [Inter-Process Communication IPC](chapter-11-inter-process-communication-ipc/)
+12. [File Systems and Disk Management](chapter-12-file-systems-and-disk-management/)
+13. [I O Systems and Device Management](chapter-13-i-o-systems-and-device-management/)
 
 ### Expert
-14. Linux Internals and System Programming
-15. Advanced Memory and Kernel Management
-16. Virtualization and Container Internals
-17. Kernel Architecture and xv6 Development
-18. OS Performance Engineering and Debugging
+14. [Linux Internals and System Programming](chapter-14-linux-internals-and-system-programming/)
+15. [Advanced Memory and Kernel Management](chapter-15-advanced-memory-and-kernel-management/)
+16. [Virtualization and Container Internals](chapter-16-virtualization-and-container-internals/)
+17. [Kernel Architecture and xv6 Development](chapter-17-kernel-architecture-and-xv6-development/)
+18. [OS Performance Engineering and Debugging](chapter-18-os-performance-engineering-and-debugging/)
 
-## Learning sequence
-Theory → internal working → architecture → diagrams/animations → C/Java/Python/Linux examples → 3 guided labs → progressive exercises with complete solutions → interview banks → assessments → chapter project.
-
-## Tooling
-Linux-first (Ubuntu or WSL2), GCC/Clang, JDK 21+, Python 3.11+, Bash, Git and Docker where applicable.
-
-## Progress
-- Chapter 01: canonical package migration and content expansion in progress.
-- Chapters 02–18: syllabus defined; canonical packages pending.
-- A chapter is not complete until it passes every gate in [CHAPTER-STANDARD.md](CHAPTER-STANDARD.md).
+## Completion standard
+Study material follows [CHAPTER-STANDARD.md](CHAPTER-STANDARD.md). Keep notes, source, commands and results alongside your project work; measurements should include environment, warm-up and repeated trials.
